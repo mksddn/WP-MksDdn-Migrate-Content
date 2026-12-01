@@ -78,9 +78,7 @@ class PluginLogger {
 
 		$line = self::format_line( $message, $context );
 
-		self::write_file( $line );
-
-		if ( function_exists( 'error_log' ) ) {
+		if ( ! self::write_file( $line ) && function_exists( 'error_log' ) ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional plugin logging.
 			error_log( 'MksDdn Migrate Content: ' . $line );
 		}
@@ -105,9 +103,9 @@ class PluginLogger {
 	 * Append a timestamped entry to the plugin log file.
 	 *
 	 * @param string $line Formatted log line.
-	 * @return void
+	 * @return bool Whether the entry was written to a log file.
 	 */
-	private static function write_file( string $line ): void {
+	private static function write_file( string $line ): bool {
 		$entry = sprintf( '[%s] %s%s', gmdate( 'Y-m-d H:i:s' ), $line, PHP_EOL );
 
 		foreach ( self::candidate_directories() as $dir ) {
@@ -123,9 +121,11 @@ class PluginLogger {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Dedicated plugin log file.
 			$written = @file_put_contents( $path, $entry, FILE_APPEND | LOCK_EX );
 			if ( false !== $written ) {
-				return;
+				return true;
 			}
 		}
+
+		return false;
 	}
 
 	/**
