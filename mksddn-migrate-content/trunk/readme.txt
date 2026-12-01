@@ -199,6 +199,9 @@ All key components implement interfaces:
 
 == Changelog ==
 
+= 2.8.3 =
+* Fixed: Prevented duplicate PHP error logging from overflowing the Nginx FastCGI response header buffer during full-site imports.
+
 = 2.8.2 =
 * Fixed: Full-site user table detection no longer picks foreign tables ending with `users`/`usermeta` (for example Plugin Check `wppc_*`); resolution prefers the dump `table_prefix` via `DumpTableResolver`.
 
