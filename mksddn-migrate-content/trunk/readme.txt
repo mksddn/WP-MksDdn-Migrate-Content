@@ -4,7 +4,7 @@ Tags: migration, export, import, backup, wpbkp
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.2
+Stable tag: 2.8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,9 @@ All key components implement interfaces:
 * `DomainReplacer` safely handles URL replacement during migrations
 
 == Changelog ==
+
+= 2.8.3 =
+* Fixed: Prevented duplicate PHP error logging from overflowing the Nginx FastCGI response header buffer during full-site imports.
 
 = 2.8.2 =
 * Fixed: Full-site user table detection no longer picks foreign tables ending with `users`/`usermeta` (for example Plugin Check `wppc_*`); resolution prefers the dump `table_prefix` via `DumpTableResolver`.
